@@ -161,14 +161,14 @@ D-01 a D-13 en [`decisiones.md`](decisiones.md).
 | ID | Historia | Esfuerzo | Estado |
 |---|---|---|---|
 | S6-01 | Registrar labores culturales | M | Hecha (avance 14-nov) |
-| S6-02 | Registrar eventos fitosanitarios (plaga/enfermedad, fecha, nivel bajo/medio/alto) | S | En curso |
-| S6-03 | Aplicaciones con varios productos y dosis estructurada, ligables a un evento; sección **Sanidad** (acta #1) | L | Pendiente |
+| S6-02 | Registrar eventos fitosanitarios (plaga/enfermedad, fecha, nivel bajo/medio/alto) | S | Hecha |
+| S6-03 | Aplicaciones con varios productos y dosis estructurada, ligables a un evento; sección **Sanidad** (acta #1) | L | Hecha |
 | S6-04 | Pantalla «Labores culturales» con filtros y edición auditada | M | Hecha (avance 14-nov) |
 | S6-05 | Cosechas con Form Request, aprovechable, acumulados e IDC recalculado | M | Hecha (avance 14-nov) |
 | S6-06 | Pantalla «Cosecha y postcosecha» | M | Hecha |
-| S6-07 | Cosecha en g, kg o lb guardada en kg (acta #2) | S | Pendiente |
-| S6-08 | Observaciones con etiquetas por plantación (acta #4, registro) | M | Pendiente |
-| S6-09 | Documento de arquitectura para el comité de carrera | S | Pendiente |
+| S6-07 | Cosecha en g, kg o lb guardada en kg (acta #2) | S | Hecha |
+| S6-08 | Observaciones con etiquetas por plantación (acta #4, registro) | M | Hecha |
+| S6-09 | Documento de arquitectura para el comité de carrera ([`arquitectura.md`](arquitectura.md)) | S | Hecha |
 | S6-10 | Registro normal con código por rol y límite de cuentas (D-16) | M | Hecha |
 | S6-11 | Sección «Índice de Desempeño» (adelantada) | M | Hecha |
 | S6-12 | Pruebas y documentación del sprint | M | En curso |
