@@ -8,9 +8,9 @@
     $pestanas = [
         'resumen' => 'Resumen',
         'labores' => 'Labores ('.$labores->count().')',
-        'aplicaciones' => 'Aplicaciones ('.$aplicaciones->count().')',
-        'eventos' => 'Eventos fitosanitarios ('.$eventos->count().')',
+        'sanidad' => 'Sanidad ('.($aplicaciones->count() + $eventos->count()).')',
         'cosechas' => 'Cosechas ('.$cosechas->count().')',
+        'observaciones' => 'Observaciones ('.$observaciones->count().')',
         'idc' => 'IDC',
         'historial' => 'Historial',
     ];
@@ -120,46 +120,49 @@
         @endif
     </div>
 
-    {{-- APLICACIONES --}}
-    <div x-show="tab === 'aplicaciones'" x-cloak role="tabpanel">
-        @if($aplicaciones->isEmpty())
-            <x-card><x-empty-state titulo="Sin aplicaciones registradas">El registro de aplicaciones se habilita en el Sprint 6.</x-empty-state></x-card>
-        @else
-            <x-table>
-                <x-slot:head><th>Fecha</th><th>Objetivo</th><th>Plaga / enfermedad</th><th>Productos y dosis</th></x-slot:head>
-                @foreach($aplicaciones as $a)
-                    <tr>
-                        <td class="whitespace-nowrap align-top">{{ $fecha($a->fecha_aplicacion) }}</td>
-                        <td class="align-top">{{ ['fertilizacion' => 'Fertilización', 'control_fitosanitario' => 'Control fitosanitario'][$a->objetivo] ?? 'Otro' }}</td>
-                        <td class="align-top">{{ $a->plaga?->nombre ?? '—' }}</td>
-                        <td>
-                            <ul class="space-y-0.5">
-                                @foreach($a->detalles as $d)
-                                    <li><span class="font-medium">{{ $d->insumo->nombre }}</span>: {{ $num($d->dosis_cantidad) }} {{ $d->dosis_unidad }}
-                                        {{ $d->base_tipo === 'por_planta' ? 'por planta' : 'en '.$num($d->base_valor).' L de mezcla' }}</li>
-                                @endforeach
-                            </ul>
-                        </td>
-                    </tr>
-                @endforeach
-            </x-table>
-        @endif
-    </div>
+    {{-- SANIDAD: aplicaciones (fertilizaciones, drench, controles) y eventos fitosanitarios (acta 26-nov #1) --}}
+    <div x-show="tab === 'sanidad'" x-cloak role="tabpanel" class="space-y-6">
+        <x-card titulo="Aplicaciones" subtitulo="Fertilizaciones, drench y controles fitosanitarios, con todos sus productos y dosis.">
+            <x-slot:acciones>
+                @can('registrar', $p)<a href="{{ route('aplicaciones.create', $p) }}" class="btn-primary"><x-icon name="mas" class="w-4 h-4" /> Registrar aplicación</a>@endcan
+            </x-slot:acciones>
+            @if($aplicaciones->isEmpty())
+                <x-empty-state titulo="Sin aplicaciones registradas" icono="escudo" />
+            @else
+                <x-table class="!shadow-none">
+                    <x-slot:head><th>Fecha</th><th>Objetivo</th><th>Productos y dosis</th><th>Evento</th>@can('registrar', $p)<th></th>@endcan</x-slot:head>
+                    @foreach($aplicaciones as $a)
+                        <tr class="align-top">
+                            <td class="whitespace-nowrap">{{ $fecha($a->fecha_aplicacion) }}</td>
+                            <td>{{ \App\Models\Aplicacion::OBJETIVOS[$a->objetivo] ?? $a->objetivo }}@if($a->plaga)<p class="text-xs text-gray-500">{{ $a->plaga->nombre }}</p>@endif</td>
+                            <td>@include('sanidad._aplicacion')</td>
+                            <td class="text-sm text-gray-600">{{ $a->evento?->resumen ?? '—' }}</td>
+                            @can('registrar', $p)<td class="text-right"><a href="{{ route('aplicaciones.edit', $a) }}" class="text-agro-moss font-medium hover:underline">Editar</a></td>@endcan
+                        </tr>
+                    @endforeach
+                </x-table>
+            @endif
+        </x-card>
 
-    {{-- EVENTOS --}}
-    <div x-show="tab === 'eventos'" x-cloak role="tabpanel">
-        @if($eventos->isEmpty())
-            <x-card><x-empty-state titulo="Sin eventos fitosanitarios registrados" icono="auditoria">El registro de eventos se habilita en el Sprint 6.</x-empty-state></x-card>
-        @else
-            <x-table>
-                <x-slot:head><th>Fecha</th><th>Plaga / enfermedad</th><th>Nivel</th><th>Descripción</th></x-slot:head>
-                @foreach($eventos as $e)
-                    <tr><td class="whitespace-nowrap">{{ $fecha($e->fecha_evento) }}</td><td class="font-medium">{{ $e->plaga->nombre }}</td>
-                        <td>@if($e->nivel_afectacion)<x-badge :color="['bajo' => 'verde', 'medio' => 'amarillo', 'alto' => 'rojo'][$e->nivel_afectacion]">{{ ucfirst($e->nivel_afectacion) }}</x-badge>@else — @endif</td>
-                        <td>{{ $e->descripcion ?? '—' }}</td></tr>
-                @endforeach
-            </x-table>
-        @endif
+        <x-card titulo="Eventos fitosanitarios" subtitulo="Aparición de plagas o enfermedades y su nivel de afectación.">
+            <x-slot:acciones>
+                @can('registrar', $p)<a href="{{ route('eventos.create', $p) }}" class="btn-primary"><x-icon name="mas" class="w-4 h-4" /> Registrar evento</a>@endcan
+            </x-slot:acciones>
+            @if($eventos->isEmpty())
+                <x-empty-state titulo="Sin eventos fitosanitarios registrados" icono="escudo" />
+            @else
+                <x-table class="!shadow-none">
+                    <x-slot:head><th>Fecha</th><th>Plaga / enfermedad</th><th>Nivel</th><th>Descripción</th>@can('registrar', $p)<th></th>@endcan</x-slot:head>
+                    @foreach($eventos as $e)
+                        <tr><td class="whitespace-nowrap">{{ $fecha($e->fecha_evento) }}</td><td class="font-medium">{{ $e->plaga->nombre }}</td>
+                            <td>@if($e->nivel_afectacion)<x-badge :color="['bajo' => 'verde', 'medio' => 'amarillo', 'alto' => 'rojo'][$e->nivel_afectacion]">{{ ucfirst($e->nivel_afectacion) }}</x-badge>@else — @endif</td>
+                            <td>{{ $e->descripcion ?? '—' }}</td>
+                            @can('registrar', $p)<td class="text-right"><a href="{{ route('eventos.edit', $e) }}" class="text-agro-moss font-medium hover:underline">Editar</a></td>@endcan
+                        </tr>
+                    @endforeach
+                </x-table>
+            @endif
+        </x-card>
     </div>
 
     {{-- COSECHAS --}}
@@ -191,6 +194,39 @@
                     </tr>
                 @endforeach
             </x-table>
+        @endif
+    </div>
+
+    {{-- OBSERVACIONES ETIQUETADAS (acta 26-nov #4) --}}
+    <div x-show="tab === 'observaciones'" x-cloak role="tabpanel" class="space-y-6">
+        @can('registrar', $p)
+            <x-card titulo="Registrar observación" subtitulo="La etiqueta permite que el IDC la interprete: «inicio de nueva cosecha» y «terminación de cosecha» delimitan los ciclos.">
+                <form method="POST" action="{{ route('observaciones.store', $p) }}" class="space-y-4">
+                    @csrf
+                    @include('observaciones._campos')
+                    <button class="btn-primary">Registrar observación</button>
+                </form>
+            </x-card>
+        @endcan
+        @if($observaciones->isEmpty())
+            <x-card><x-empty-state titulo="Sin observaciones etiquetadas" icono="portapapeles" /></x-card>
+        @else
+            @php $etqColor = ['inicio_cosecha' => 'verde', 'terminacion_cosecha' => 'tierra', 'problema_siembra' => 'rojo', 'otra' => 'gris']; @endphp
+            <x-card>
+                <ol class="divide-y divide-gray-100">
+                    @foreach($observaciones as $o)
+                        <li class="py-3 flex flex-wrap gap-x-4 gap-y-1 items-start">
+                            <span class="text-sm tabular-nums text-gray-500 w-24 shrink-0">{{ $fecha($o->fecha) }}</span>
+                            <div class="flex-1 min-w-0">
+                                <x-badge :color="$etqColor[$o->etiqueta] ?? 'gris'">{{ \App\Models\Observacion::ETIQUETAS[$o->etiqueta] ?? $o->etiqueta }}</x-badge>
+                                <p class="mt-1 whitespace-pre-line">{{ $o->texto }}</p>
+                                <p class="text-xs text-gray-400 mt-0.5">{{ $o->registrador?->name ?? '—' }}</p>
+                            </div>
+                            @can('update', $o)<a href="{{ route('observaciones.edit', $o) }}" class="text-agro-moss text-sm font-medium hover:underline">Editar</a>@endcan
+                        </li>
+                    @endforeach
+                </ol>
+            </x-card>
         @endif
     </div>
 
@@ -267,21 +303,27 @@
         @if($historial->isEmpty())
             <x-card><x-empty-state titulo="Sin cambios auditados" icono="auditoria">Los registros importados desde Excel no generan historial individual.</x-empty-state></x-card>
         @else
-            @php $nombres = ['plantaciones' => 'Plantación', 'labores_culturales' => 'Labor', 'aplicaciones' => 'Aplicación', 'eventos_fitosanitarios' => 'Evento', 'cosechas' => 'Cosecha']; @endphp
+            @php $nombres = \App\Services\Plantaciones\HistorialPlantacion::ENTIDADES; @endphp
             <x-table>
-                <x-slot:head><th>Fecha y hora</th><th>Usuario</th><th>Acción</th><th>Registro</th><th>Campos modificados</th></x-slot:head>
+                <x-slot:head><th>Fecha y hora</th><th>Usuario</th><th>Acción</th><th>Registro</th><th>Detalle</th></x-slot:head>
                 @foreach($historial as $h)
-                    <tr>
+                    <tr class="align-top">
                         <td class="whitespace-nowrap">{{ $h->created_at->format('d/m/Y H:i') }}</td>
                         <td>{{ $h->user?->name ?? 'Sistema' }}</td>
                         <td><x-badge :color="['crear' => 'verde', 'modificar' => 'amarillo', 'eliminar' => 'rojo'][$h->accion] ?? 'gris'">{{ ucfirst($h->accion) }}</x-badge></td>
                         <td>{{ $nombres[$h->entidad] ?? $h->entidad }} #{{ $h->entidad_id }}</td>
                         <td class="text-xs text-gray-600">
                             @if($h->accion === 'modificar')
-                                @foreach(collect($h->valores_despues)->except(['updated_at']) as $campo => $nuevo)
-                                    <div><span class="font-medium">{{ $campo }}</span>: {{ $h->valores_antes[$campo] ?? '∅' }} → {{ $nuevo ?? '∅' }}</div>
+                                @php $antes = $describir($h->valores_antes); @endphp
+                                @foreach($describir($h->valores_despues) as $campo => $nuevo)
+                                    <div><span class="font-medium">{{ $campo }}</span>: {{ $antes[$campo] ?? '∅' }} → {{ $nuevo }}</div>
                                 @endforeach
-                            @else — @endif
+                            @else
+                                {{-- Alta o baja: valores del registro, con nombres legibles (p. ej. producto y dosis) --}}
+                                @foreach($describir($h->accion === 'eliminar' ? $h->valores_antes : $h->valores_despues) as $campo => $valor)
+                                    <span class="inline-block mr-2"><span class="font-medium">{{ $campo }}</span>: {{ is_scalar($valor) ? \Illuminate\Support\Str::limit((string) $valor, 60) : '…' }}</span>
+                                @endforeach
+                            @endif
                         </td>
                     </tr>
                 @endforeach

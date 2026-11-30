@@ -40,6 +40,8 @@ class Plantacion extends Model
     public function idcCalculos() { return $this->hasMany(IdcCalculo::class); }
 
     public function creador() { return $this->belongsTo(User::class, 'created_by'); }
+    /** Observaciones con etiqueta (tabla aparte). La columna «observaciones» es el texto libre heredado del Excel. */
+    public function observacionesEtiquetadas() { return $this->hasMany(Observacion::class); }
 
     public function ultimoIdc()
     {
@@ -55,7 +57,8 @@ class Plantacion extends Model
     public function tieneRegistros(): bool
     {
         return $this->labores()->exists() || $this->aplicaciones()->exists()
-            || $this->eventos()->exists() || $this->cosechas()->exists();
+            || $this->eventos()->exists() || $this->cosechas()->exists()
+            || $this->observacionesEtiquetadas()->exists();
     }
 
     /** Fecha de siembra formateada respetando la precisión original del dato. */

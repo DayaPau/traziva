@@ -5,8 +5,12 @@ use App\Http\Controllers\Auth\RegistroController;
 use App\Http\Controllers\CatalogoController;
 use App\Http\Controllers\CosechaController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\AplicacionController;
+use App\Http\Controllers\EventoController;
 use App\Http\Controllers\IdcController;
+use App\Http\Controllers\SanidadController;
 use App\Http\Controllers\LaborController;
+use App\Http\Controllers\ObservacionController;
 use App\Http\Controllers\PlantacionController;
 use App\Http\Controllers\ReporteController;
 use App\Http\Controllers\UsuarioController;
@@ -58,12 +62,28 @@ Route::middleware(['auth', 'cuenta.vigente'])->group(function () {
     Route::get('/labores', [LaborController::class, 'index'])->name('labores.index')->can('viewAny', Plantacion::class);
     Route::get('/cosechas', [CosechaController::class, 'index'])->name('cosechas.index')->can('viewAny', Plantacion::class);
     Route::get('/idc', [IdcController::class, 'index'])->name('idc.index')->can('viewAny', Plantacion::class);
+    Route::get('/sanidad', [SanidadController::class, 'index'])->name('sanidad.index')->can('viewAny', Plantacion::class);
 
     // Registro y edición de labores, cosechas e IDC: coordinador/a y responsable (docente y estudiante solo consultan, D-03).
     Route::middleware('role:coordinador,responsable')->group(function () {
         Route::post('/plantaciones/{plantacion}/labores', [LaborController::class, 'store'])->name('labores.store')->can('registrar', 'plantacion');
         Route::get('/labores/{labor}/editar', [LaborController::class, 'edit'])->name('labores.edit')->can('update', 'labor');
         Route::put('/labores/{labor}', [LaborController::class, 'update'])->name('labores.update')->can('update', 'labor');
+
+        // Sanidad: eventos fitosanitarios y aplicaciones con varios productos.
+        Route::get('/plantaciones/{plantacion}/eventos/crear', [EventoController::class, 'create'])->name('eventos.create')->can('registrar', 'plantacion');
+        Route::post('/plantaciones/{plantacion}/eventos', [EventoController::class, 'store'])->name('eventos.store')->can('registrar', 'plantacion');
+        Route::get('/eventos/{evento}/editar', [EventoController::class, 'edit'])->name('eventos.edit')->can('update', 'evento');
+        Route::put('/eventos/{evento}', [EventoController::class, 'update'])->name('eventos.update')->can('update', 'evento');
+        Route::get('/plantaciones/{plantacion}/aplicaciones/crear', [AplicacionController::class, 'create'])->name('aplicaciones.create')->can('registrar', 'plantacion');
+        Route::post('/plantaciones/{plantacion}/aplicaciones', [AplicacionController::class, 'store'])->name('aplicaciones.store')->can('registrar', 'plantacion');
+        Route::get('/aplicaciones/{aplicacion}/editar', [AplicacionController::class, 'edit'])->name('aplicaciones.edit')->can('update', 'aplicacion');
+        Route::put('/aplicaciones/{aplicacion}', [AplicacionController::class, 'update'])->name('aplicaciones.update')->can('update', 'aplicacion');
+
+        // Observaciones etiquetadas (acta 26-nov #4).
+        Route::post('/plantaciones/{plantacion}/observaciones', [ObservacionController::class, 'store'])->name('observaciones.store')->can('registrar', 'plantacion');
+        Route::get('/observaciones/{observacion}/editar', [ObservacionController::class, 'edit'])->name('observaciones.edit')->can('update', 'observacion');
+        Route::put('/observaciones/{observacion}', [ObservacionController::class, 'update'])->name('observaciones.update')->can('update', 'observacion');
 
         Route::post('/plantaciones/{plantacion}/cosechas', [CosechaController::class, 'store'])->name('cosechas.store')->can('registrar', 'plantacion');
         Route::get('/cosechas/{cosecha}/editar', [CosechaController::class, 'edit'])->name('cosechas.edit')->can('update', 'cosecha');

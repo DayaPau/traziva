@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\PlantacionRequest;
-use App\Models\Auditoria;
 use App\Models\CategoriaCalidad;
 use App\Models\Cultivo;
 use App\Models\Nave;
@@ -11,6 +10,7 @@ use App\Models\Plantacion;
 use App\Models\User;
 use App\Services\Idc\IdcCalculator;
 use App\Services\Plantaciones\CodigoPlantacion;
+use App\Services\Plantaciones\HistorialPlantacion;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -66,38 +66,31 @@ class PlantacionController extends Controller
         return redirect()->route('plantaciones.show', $p)->with('ok', "Plantación {$p->codigo} registrada.");
     }
 
-    public function show(Plantacion $plantacion)
+    public function show(Plantacion $plantacion, HistorialPlantacion $historial)
     {
         $plantacion->load(['cultivo', 'nave', 'responsable', 'creador', 'ultimoIdc.variables']);
 
         $labores = $plantacion->labores()->with(['tipo', 'registrador'])->orderByDesc('fecha')->get();
-        $aplicaciones = $plantacion->aplicaciones()->with(['detalles.insumo', 'plaga'])->orderByDesc('fecha_aplicacion')->get();
+        $aplicaciones = $plantacion->aplicaciones()->with(['detalles.insumo', 'plaga', 'evento.plaga'])->orderByDesc('fecha_aplicacion')->get();
         $eventos = $plantacion->eventos()->with('plaga')->orderByDesc('fecha_evento')->get();
         $cosechas = $plantacion->cosechas()->with('calidad')->orderByDesc('fecha_cosecha')->get();
-
-        // Historial: cambios auditados de la plantación y de todos sus registros.
-        $entidades = [
-            'plantaciones' => [$plantacion->id],
-            'labores_culturales' => $labores->modelKeys(),
-            'aplicaciones' => $aplicaciones->modelKeys(),
-            'eventos_fitosanitarios' => $eventos->modelKeys(),
-            'cosechas' => $cosechas->modelKeys(),
-        ];
-        $historial = Auditoria::with('user')
-            ->where(function ($q) use ($entidades) {
-                foreach (array_filter($entidades) as $entidad => $ids) {
-                    $q->orWhere(fn ($w) => $w->where('entidad', $entidad)->whereIn('entidad_id', $ids));
-                }
-            })
-            ->orderByDesc('created_at')->orderByDesc('id')->limit(100)->get();
+        $observaciones = $plantacion->observacionesEtiquetadas()->with('registrador')->orderByDesc('fecha')->orderByDesc('id')->get();
 
         return view('plantaciones.show', [
+            'historial' => $historial->obtener($plantacion, [
+                'labores_culturales' => $labores->modelKeys(),
+                'aplicaciones' => $aplicaciones->modelKeys(),
+                'eventos_fitosanitarios' => $eventos->modelKeys(),
+                'cosechas' => $cosechas->modelKeys(),
+                'observaciones' => $observaciones->modelKeys(),
+            ]),
+            'describir' => $historial->describir(...),
+            'observaciones' => $observaciones,
             'p' => $plantacion,
             'labores' => $labores,
             'aplicaciones' => $aplicaciones,
             'eventos' => $eventos,
             'cosechas' => $cosechas,
-            'historial' => $historial,
             'calculosIdc' => $plantacion->idcCalculos()->orderByDesc('calculado_en')->limit(20)->get(),
             'calidades' => CategoriaCalidad::where('activo', true)->orderBy('orden')->pluck('nombre', 'id'),
             'tiposLabor' => \App\Http\Requests\LaborRequest::tiposPermitidos($plantacion)->pluck('nombre', 'id'),
