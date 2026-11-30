@@ -101,3 +101,10 @@ Cada una indica quién la tomó y cuándo, para poder defenderla ante el tribuna
 - **Reglas del formulario:** nombre 3–120 (letras, espacios, `'.-`); correo válido, único sin distinguir mayúsculas y guardado en minúsculas; contraseña ≥ 8 con mayúsculas, minúsculas, números y símbolos, confirmada y distinta del correo; aceptación del tratamiento de datos; campo trampa contra bots; 3 intentos cada 10 minutos por IP (también frena adivinar el código).
 - **No incluido:** verificación del correo por email (requiere servidor de correo; fuera del alcance del MVP) y CAPTCHA externo (dependencia nueva).
 - Las cuentas «pendientes» creadas antes de este cambio siguen sin poder entrar hasta que el/la coordinador/a las apruebe o rechace.
+
+## D-17 · Replanificación tras la reunión con Amanecer (30/11/2026)
+- **Acta #1 (fertilizaciones y drench):** en Traziva ya eran **aplicaciones** (48 fertilizaciones y 31 controles fitosanitarios), separadas de las labores. No se mueven datos: se crea la sección **Sanidad**, que agrupa aplicaciones y eventos fitosanitarios, para que coincida con cómo lo entiende Amanecer.
+- **Destino de la cosecha (acta #5):** solo **cantidades** (kg a venta y kg a procesamiento interno, con venta + procesamiento ≤ aprovechable, editables después). Precios, clientes, facturación y pagos quedan fuera del alcance (acta, sección 4).
+- **Clima referencial:** retirado del alcance por el equipo. La tabla `climas_referenciales` se conserva sin uso para no tocar migraciones ya aplicadas.
+- **Ganadería:** trabajo futuro, salvo decisión distinta del tutor en el Sprint 9.
+- **Railway:** despliegue de respaldo al inicio del Sprint 8 (≈ 30 días de prueba, luego ≈ USD 3,99/mes hasta la defensa).

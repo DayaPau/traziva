@@ -18,12 +18,31 @@ interfaz en español y acorde a la referencia visual · documentada en este arch
 | 2 | 28 sep – 9 oct | Seguimiento operativo | 2 y 3 | Reprogramado → Sprint 6 |
 | 3 | 12 – 23 oct | Cosecha e historial | 4 | Reprogramado → Sprint 6 |
 | 4 | 26 oct – 6 nov | Análisis referencial | 5 y 6 | Reprogramado → Sprint 7 |
-| **5** | **9 – 20 nov** | **Base reconstruida** | **1 y 2** | **En curso** |
-| 6 | 23 nov – 4 dic | Seguimiento y cosecha | 3 y 4 | Planificado |
-| 7 | 7 – 18 dic | Análisis | 5 y 6 | Planificado |
-| 8 | 21 dic – 8 ene | Calidad | 7 | Planificado |
-| 9 | 11 – 22 ene | Validación con Amanecer | — | Planificado |
-| 10 | 25 ene – 5 feb | Cierre y despliegue piloto | — | Planificado |
+| 5 | 9 – 20 nov | Base reconstruida | 1 y 2 | Cumplido |
+| **6** | **23 nov – 4 dic** | **Registro de campo completo** | **3** | **En curso** |
+| 7 | 7 – 18 dic | Cosecha completa e IDC por ciclo | 4 y 5 + acta 26-nov | Planificado |
+| 8 | 21 dic – 8 ene | Análisis y despliegue de respaldo (Railway) | 5 y 6 | Planificado |
+| 9 | 11 – 22 ene | Validación con Amanecer y calidad | 7 | Planificado |
+| 10 | 25 ene – 5 feb | Cierre y despliegue final | — | Planificado |
+
+**Replanificación del 30/11/2026** a partir del [acta de la reunión con Amanecer del 26/11/2026](#acta-26-nov). Defensa final: febrero–marzo de 2027.
+
+<a id="acta-26-nov"></a>
+### Cambios pedidos por Amanecer (acta del 26/11/2026) y dónde quedan
+
+| # | Cambio | Sprint | Depende de Amanecer |
+|---|---|---|---|
+| 1 | Fertilizaciones y *drench* como eventos fitosanitarios → sección **Sanidad** (aplicaciones + eventos); los datos ya estaban separados de las labores | 6 | No |
+| 2 | Cosecha en una sola unidad: se escribe en g, kg o lb y se guarda en kg | 6 | No |
+| 3 | Fecha estimada de fin de producción + justificación de cierre anticipado, reflejado en el IDC | 7 | Sí: duración por cultivo |
+| 4 | Observaciones con etiquetas (terminación de cosecha, inicio de nueva cosecha, problemas en la siembra) que alimentan el IDC | 6 (registro) · 7 (IDC) | No |
+| 5 | Destino de la cosecha: kg a venta y kg a procesamiento (venta + procesamiento ≤ aprovechable). Solo cantidades: sin precios, clientes ni facturación | 7 | Sí: registro de producción interna |
+| 6 | Sección **Compostaje** alimentada automáticamente con la merma (sin volver a digitar) | 7 | No |
+| 7 | Escala de calidad con siglas (A, B, C…) | 8 | Sí: definición de la escala |
+| 8 | Retirar los datos de prueba antes de producción (`traziva:borrar-prueba`) | 10 | No |
+| 9 | Despliegue de respaldo en Railway | 8 | No |
+
+**Fuera del alcance (acta):** inventario de producto (descartado por Amanecer), ventas/facturación/pagos, **clima referencial** (retirado por el equipo el 30/11/2026). **Ganadería:** trabajo futuro salvo que el tutor decida otra cosa (Sprint 9).
 
 ---
 
@@ -135,27 +154,77 @@ D-01 a D-13 en [`decisiones.md`](decisiones.md).
 
 ---
 
-## Sprint 6 — Seguimiento y cosecha (23 nov – 4 dic) · EN CURSO — rama `sprint-6`
+## Sprint 6 — Registro de campo completo (23 nov – 4 dic) · EN CURSO — rama `sprint-6`
 
-**Objetivo:** registrar desde la interfaz todo el seguimiento de una plantación (labores, aplicaciones, eventos, cosechas, clima) con alertas visibles, para dejar de usar el libro de campo.
+**Objetivo:** registrar desde la interfaz todo el seguimiento de una plantación (labores, sanidad, cosechas y observaciones) para dejar de usar el libro de campo.
 
 | ID | Historia | Esfuerzo | Estado |
 |---|---|---|---|
-| S6-01 | Registrar labores culturales (tipo según el cultivo, fecha no futura ni anterior a la siembra) | M | Hecha (adelantada en el avance del 14-nov) |
-| S6-02 | Registrar eventos fitosanitarios (plaga/enfermedad, fecha, nivel bajo/medio/alto) | S | Pendiente |
-| S6-03 | Registrar aplicaciones con varios productos y dosis estructurada; ligar a un evento | L | Pendiente |
-| S6-04 | Pantalla «Labores culturales»: listados con filtros (plantación, tipo, fechas) y edición auditada | M | Hecha (avance 14-nov) |
-| S6-05 | Registrar cosechas (Form Request): aprovechable calculado, acumulado por plantación y ciclo, IDC recalculado | M | Hecha (avance 14-nov) |
-| S6-06 | Pantalla «Cosecha y postcosecha» y clima referencial manual | M | Pantalla hecha; clima pendiente |
-| S6-07 | Alertas: registros incompletos, merma alta, retraso de cosecha, evento alto | M | Pendiente |
-| S6-08 | Calendario mensual de actividades por plantación | M (opcional) | Pendiente |
-| S6-09 | Pruebas y documentación del sprint | M | En curso |
-| **S6-10** | **Registro normal con código de verificación por rol y límite de cuentas (D-16)** — pedido por el equipo el 24/11 | M | **Hecha** |
-| **S6-11** | **Sección «Índice de Desempeño»** (adelantada del Sprint 7): resumen por categoría, tabla comparativa con las 4 variables, filtros, explicación de la fórmula y «Recalcular todos» (coordinador/a y responsable) | M | **Hecha** |
+| S6-01 | Registrar labores culturales | M | Hecha (avance 14-nov) |
+| S6-02 | Registrar eventos fitosanitarios (plaga/enfermedad, fecha, nivel bajo/medio/alto) | S | En curso |
+| S6-03 | Aplicaciones con varios productos y dosis estructurada, ligables a un evento; sección **Sanidad** (acta #1) | L | Pendiente |
+| S6-04 | Pantalla «Labores culturales» con filtros y edición auditada | M | Hecha (avance 14-nov) |
+| S6-05 | Cosechas con Form Request, aprovechable, acumulados e IDC recalculado | M | Hecha (avance 14-nov) |
+| S6-06 | Pantalla «Cosecha y postcosecha» | M | Hecha |
+| S6-07 | Cosecha en g, kg o lb guardada en kg (acta #2) | S | Pendiente |
+| S6-08 | Observaciones con etiquetas por plantación (acta #4, registro) | M | Pendiente |
+| S6-09 | Documento de arquitectura para el comité de carrera | S | Pendiente |
+| S6-10 | Registro normal con código por rol y límite de cuentas (D-16) | M | Hecha |
+| S6-11 | Sección «Índice de Desempeño» (adelantada) | M | Hecha |
+| S6-12 | Pruebas y documentación del sprint | M | En curso |
+
+Pasan al Sprint 7: alertas y calendario. Retirado del alcance: clima referencial.
 
 **Dependencias / preguntas:**
 1. ~~Confirmar D-03~~ → confirmado: docente y estudiante solo consultan.
-2. Umbral provisional de «merma alta» (propuesta: > 15 % de lo cosechado) y de «retraso» (propuesta: > 14 días después del inicio estimado sin cosecha). Se marcarán como provisionales en `config/traziva.php`.
+2. Umbral provisional de «merma alta» (propuesta: > 15 % de lo cosechado) y de «retraso» (propuesta: > 14 días después del inicio estimado sin cosecha). Se marcarán como provisionales en `config/traziva.php` (Sprint 7).
 
 **Cómo probar S6-11:** cualquier usuario → menú **Índice de Desempeño** (`/idc`). Debe verse el aviso «referencial · fórmula en borrador», 4 tarjetas (alto/medio/bajo/incompleto; clic = filtrar), la tabla ordenada por puntaje con barras por variable y los datos faltantes, y al final «¿Cómo se calcula el IDC?». Docente y estudiante no ven «Recalcular todos» (403 si lo fuerzan).
 
+
+---
+
+## Sprint 7 — Cosecha completa e IDC por ciclo (7 – 18 dic) · PLANIFICADO
+
+| ID | Historia | Esfuerzo | Acta |
+|---|---|---|---|
+| S7-01 | Fecha estimada de fin de producción sugerida por la vida productiva; al finalizar antes de lo previsto se exige motivo (plaga, sequía, falta de demanda, otro) y comentario | M | #3 |
+| S7-02 | IDC por ciclo: las observaciones «inicio de nueva cosecha» y «terminación de cosecha» delimitan el período evaluado; el cierre anticipado justificado se muestra junto al IDC; período mínimo de evaluación (validar con el tutor) | M | #3, #4 |
+| S7-03 | Destino de la cosecha: kg a venta y kg a procesamiento interno, editables después; venta + procesamiento ≤ aprovechable | M | #5 |
+| S7-04 | Sección «Compostaje»: se llena sola con la merma de cada cosecha; totales por mes y plantación | S | #6 |
+| S7-05 | Alertas visibles: merma alta, retraso de cosecha, evento fitosanitario alto, registros incompletos | M | — |
+| S7-06 | Calendario mensual de actividades por plantación | M (opcional) | — |
+| S7-07 | Pruebas y documentación | M | — |
+
+## Sprint 8 — Análisis y despliegue de respaldo (21 dic – 8 ene) · PLANIFICADO
+
+| ID | Historia | Esfuerzo | Acta |
+|---|---|---|---|
+| S8-01 | Despliegue de respaldo en Railway (al inicio del sprint, para que el comité y Amanecer tengan una URL) | M | #9 |
+| S8-02 | Dashboard con los 4 gráficos de la referencia (Chart.js) | M | — |
+| S8-03 | Reportes CSV: plantaciones, labores, aplicaciones (una fila por producto), cosechas con destino, compostaje e IDC | M | — |
+| S8-04 | Pantalla de auditoría (solo coordinador/a) | S | — |
+| S8-05 | Escala de calidad con siglas y descripción (cuando Amanecer la defina) | S | #7 |
+
+## Sprint 9 — Validación con Amanecer y calidad (11 – 22 ene) · PLANIFICADO
+
+| ID | Historia | Esfuerzo |
+|---|---|---|
+| S9-01 | Prueba de usabilidad: Amanecer registra sus cosechas reales de los lunes en el sistema desplegado | M |
+| S9-02 | Ajustes del IDC validados con el tutor; corrección de defectos | M |
+| S9-03 | Importación del Excel desde la web con simulación previa | M |
+| S9-04 | Decisión sobre el módulo de ganadería con el tutor (por defecto: trabajo futuro) | — |
+
+## Sprint 10 — Cierre y despliegue final (25 ene – 5 feb) · PLANIFICADO
+
+| ID | Historia |
+|---|---|
+| S10-01 | Retirar datos de prueba (acta #8) y dejar a la coordinadora real con `traziva:cambiar-coordinador` |
+| S10-02 | Despliegue final (infraestructura UDLA si se aprueba; si no, Railway) |
+| S10-03 | Manual de usuario, video tutorial, carta de auspiciante y documentación final |
+
+## Gestión institucional (en paralelo, equipo)
+1. Pedir a Eddy Armas fecha para la revisión del comité de carrera (**ruta crítica**: de ella dependen la solicitud de Amanecer y el despliegue en la UDLA).
+2. Confirmar con él a quién dirige Amanecer la solicitud de despliegue.
+3. Seguimiento de los envíos de Amanecer (ver `pendientes.md`).
+4. Informar a Amanecer del avance de las aprobaciones.

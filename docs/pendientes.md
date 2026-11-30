@@ -1,24 +1,34 @@
-# Pendientes de validar con Amanecer
+# Pendientes
 
-Estos puntos **no se resuelven en el código**. Lo que dependa de ellos se marca como "provisional" en la interfaz.
+Lo que depende de otras personas. Lo que afecta al sistema se rotula «provisional» en la interfaz hasta resolverse.
 
-1. Categorías de calidad reales ("aceptable… eficiente"). Hoy: Aceptable, Buena, Excelente (**provisional**).
-2. Metas por cama y su período (mensual / anual / ciclo total).
-3. Camas y plantas por nave en las filas del Excel que tienen varias naves.
-4. Si las fechas 10/01/2016 y 15/01/2016 son del 2026; dosis de THALA ("2O L"); siembra de mora "Nov-2014" (¿2024?).
-5. Significado de la tabla de fechas semanales de la mora.
-6. Si "Pioxamil" y "Proxanil" son productos distintos; si BAUBETIC y BOUVETIC son el mismo.
-7. Si frambuesa sigue en la granja y si lechuga entra al MVP.
-8. Despliegue final y apoyo de TI/Marketing de la UDLA.
+## Compromisos de Amanecer (acta del 26/11/2026)
+| Compromiso | Para qué lo usamos | Sprint |
+|---|---|---|
+| Duración aproximada de cada cultivo | Sugerir la fecha estimada de fin de producción (acta #3) | 7 |
+| Escala de calidad con siglas (A, B, C…) | Reemplazar Aceptable/Buena/Excelente (provisional) | 8 |
+| Registro de producción interna (procesamiento) | Destino de la cosecha: kg a procesamiento (acta #5) | 7 |
+| Consultar si puede compartir el registro de ventas | Contrastar kg a venta (información financiera sensible) | 7 |
+| Un mes de datos de producción de leche | Evaluar el módulo de ganadería (por defecto, trabajo futuro) | 9 |
+| Solicitud de despliegue ante proyectos UDLA | Despliegue institucional; requiere antes la aprobación del comité | 8–10 |
 
-## Pendientes con el tutor
-- Validar la fórmula del IDC (`config/traziva.php`, versión `borrador-0.1`).
-
-## Pendientes internos del equipo
+## Pendientes del equipo
+- Pedir a Eddy Armas fecha para la revisión del comité de carrera (ruta crítica).
+- Confirmar con el coordinador de titulación a quién dirige Amanecer la solicitud de despliegue.
+- Evaluar con el tutor la viabilidad del módulo de ganadería y comunicarlo a Amanecer.
+- Mantener informada a Amanecer sobre las aprobaciones.
 - Antes del piloto: dejar un solo coordinador/a activo/a con `php artisan traziva:cambiar-coordinador` (hoy hay dos: la cuenta demo y una real).
-- **Permisos de docente y estudiante (D-03):** hoy ambos solo consultan. El prompt base indicaba que el docente registra "con permisos limitados" y el estudiante registra labores en plantaciones asignadas. Confirmar con Amanecer antes del Sprint 6.
-- **Registro con código por rol (D-16):** confirmar con Amanecer el límite de cuentas (1 coordinador/a, 2 responsables) y quién custodia los códigos de verificación.
 
-## Observaciones del IDC para el tutor (fórmula borrador-0.1)
-- **Períodos muy cortos inflan el rendimiento:** el rendimiento compara lo cosechado contra la meta *del período evaluado* (desde la primera cosecha hasta hoy). Con una sola cosecha reciente el período es de 1–2 días y la meta proporcional es pequeña, así que el rendimiento llega a 100 % y el IDC puede salir «alto» con muy pocos datos. Ejemplo verificado: 5 kg cosechados al día siguiente de la siembra con meta 8 kg/cama/mes y 6 camas → IDC 80 (alto). Opciones a discutir: período mínimo de evaluación (p. ej. 30 días), o exigir un número mínimo de cortes antes de dar puntaje.
-- El IDC parcial evalúa hasta «hoy»: si no se registran cosechas nuevas, el puntaje baja con los días (la meta del período crece). Es coherente con un indicador de seguimiento, pero debe explicarse al usuario.
+## Pendientes con el tutor (IDC, fórmula borrador-0.1)
+- Validar pesos (rendimiento 40 %, aprovechamiento 25 %, calidad 20 %, constancia 15 %; confirmados en la reunión) y rangos (alto ≥ 80, medio ≥ 60).
+- **Períodos muy cortos inflan el rendimiento:** con una sola cosecha reciente el período evaluado es de 1–2 días y el IDC puede salir «alto». Propuesta: período mínimo de evaluación (p. ej. 30 días) o número mínimo de cortes.
+- El IDC parcial evalúa hasta «hoy»: sin cosechas nuevas, el puntaje baja con los días.
+- Cómo debe reflejarse en el IDC un cierre anticipado justificado (plaga, sequía, demanda) y las observaciones etiquetadas (acta #3 y #4).
+- La constancia ya no incluirá el clima (retirado del alcance); el acta lo mencionaba.
+
+## Datos del Excel por aclarar (de la primera versión)
+1. Camas y plantas por nave en las filas del Excel con varias naves.
+2. Si las fechas 10/01/2016 y 15/01/2016 son del 2026; dosis de THALA («50CC X 2O L»); siembra de mora «Nov-2014» (¿2024?).
+3. Significado de la tabla de fechas semanales de la mora.
+4. Si «Pioxamil» y «Proxanil» son productos distintos; si BAUBETIC y BOUVETIC son el mismo.
+5. Si frambuesa sigue en la granja y si lechuga entra.
