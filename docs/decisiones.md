@@ -108,3 +108,12 @@ Cada una indica quién la tomó y cuándo, para poder defenderla ante el tribuna
 - **Clima referencial:** retirado del alcance por el equipo. La tabla `climas_referenciales` se conserva sin uso para no tocar migraciones ya aplicadas.
 - **Ganadería:** trabajo futuro, salvo decisión distinta del tutor en el Sprint 9.
 - **Railway:** despliegue de respaldo al inicio del Sprint 8 (≈ 30 días de prueba, luego ≈ USD 3,99/mes hasta la defensa).
+
+## D-18 · «Eventos fitosanitarios» con el lenguaje de Amanecer (30/11/2026)
+- **Problema:** para Amanecer, «eventos fitosanitarios» es su tabla de **aplicación, plaga, dosis y fecha** (fertilizaciones, drench y controles). En Traziva esos datos estaban bajo el nombre «Aplicaciones», y el nombre «Eventos fitosanitarios» se usaba para otro registro (aparición de una plaga con su nivel), que Amanecer no lleva y estaba vacío. Al revisar, el equipo creyó que faltaban datos.
+- **Decisión:** solo cambia la interfaz, no los datos ni las tablas:
+  | En la interfaz | Tabla / modelo interno | Contenido |
+  |---|---|---|
+  | **Eventos fitosanitarios** (vista principal de Sanidad) | `aplicaciones` + `aplicacion_detalles` / `Aplicacion` | Fecha · Aplicación (productos) · Plaga (o «Fertilización») · Dosis, igual que el Excel. Las 79 filas importadas |
+  | **Monitoreo de plagas** (opcional) | `eventos_fitosanitarios` / `EventoFitosanitario` | Cuándo apareció una plaga y su nivel (bajo/medio/alto); se puede ligar al evento con que se controló |
+- **Verificado:** las 15 filas del Excel de frutilla (MENES, KONTUS, TAP, PROCLAIN, CBC, ETSA, DIMILIN, YARAMILA + POLIQUEL CALCIO, COMPOST) están completas en `FRU-N06-202509`. En KONTUS/BOTRITIS el Excel tenía producto y enfermedad en columnas cruzadas; el importador lo corrigió con advertencia. «CC» se guardó como ml.

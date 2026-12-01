@@ -45,7 +45,7 @@ class AplicacionRequest extends RegistroPlantacionRequest
     public function attributes(): array
     {
         return [
-            'fecha_aplicacion' => 'fecha', 'plaga_enfermedad_id' => 'plaga o enfermedad', 'evento_fitosanitario_id' => 'evento',
+            'fecha_aplicacion' => 'fecha', 'plaga_enfermedad_id' => 'plaga o enfermedad', 'evento_fitosanitario_id' => 'monitoreo de plaga',
             'detalles' => 'productos', 'detalles.*.insumo_id' => 'producto', 'detalles.*.dosis_cantidad' => 'dosis',
             'detalles.*.dosis_unidad' => 'unidad', 'detalles.*.base_tipo' => 'base de la dosis', 'detalles.*.base_valor' => 'litros de mezcla',
         ];
@@ -55,13 +55,13 @@ class AplicacionRequest extends RegistroPlantacionRequest
     {
         return [
             'plaga_enfermedad_id.required_if' => 'Indica la plaga o enfermedad que se controla.',
-            'detalles.required' => 'Agrega al menos un producto.',
-            'detalles.min' => 'Agrega al menos un producto.',
+            'detalles.required' => 'Agrega al menos un producto aplicado.',
+            'detalles.min' => 'Agrega al menos un producto aplicado.',
             'detalles.*.insumo_id.distinct' => 'El mismo producto está repetido en la aplicación.',
             'detalles.*.dosis_cantidad.gt' => 'La dosis debe ser mayor que 0.',
             'detalles.*.base_valor.required_if' => 'Indica en cuántos litros de mezcla va la dosis.',
-            'evento_fitosanitario_id.exists' => 'El evento elegido no pertenece a esta plantación.',
-        ] + $this->mensajesFecha('fecha_aplicacion', 'la aplicación');
+            'evento_fitosanitario_id.exists' => 'El monitoreo elegido no pertenece a esta plantación.',
+        ] + $this->mensajesFecha('fecha_aplicacion', 'el evento fitosanitario');
     }
 
     /** El evento ligado no puede ser posterior a la aplicación. */
@@ -73,7 +73,7 @@ class AplicacionRequest extends RegistroPlantacionRequest
             }
             $evento = $this->plantacion()->eventos()->find($this->input('evento_fitosanitario_id'));
             if ($evento && $evento->fecha_evento->gt($this->date('fecha_aplicacion'))) {
-                $v->errors()->add('evento_fitosanitario_id', 'El evento ligado ocurrió después de la fecha de la aplicación.');
+                $v->errors()->add('evento_fitosanitario_id', 'El monitoreo ligado es posterior a la fecha del evento fitosanitario.');
             }
         }];
     }

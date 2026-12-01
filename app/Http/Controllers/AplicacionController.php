@@ -8,7 +8,7 @@ use App\Models\PlagaEnfermedad;
 use App\Models\Plantacion;
 use App\Services\Sanidad\RegistroAplicaciones;
 
-/** Aplicaciones (fertilización o control fitosanitario) con uno o varios productos y dosis estructurada. */
+/** «Eventos fitosanitarios» en la interfaz (D-18): aplicación de uno o varios productos con dosis estructurada (fertilización o control). */
 class AplicacionController extends Controller
 {
     public function __construct(private RegistroAplicaciones $registro) {}
@@ -24,7 +24,7 @@ class AplicacionController extends Controller
     {
         $this->registro->crear($plantacion, $request->validated(), $request->user()->id);
 
-        return redirect()->to(route('plantaciones.show', $plantacion).'#sanidad')->with('ok', 'Aplicación registrada.');
+        return redirect()->to(route('plantaciones.show', $plantacion).'#sanidad')->with('ok', 'Evento fitosanitario registrado.');
     }
 
     public function edit(Aplicacion $aplicacion)
@@ -38,7 +38,7 @@ class AplicacionController extends Controller
     {
         $this->registro->actualizar($aplicacion, $request->validated());
 
-        return redirect()->to(route('plantaciones.show', $aplicacion->plantacion_id).'#sanidad')->with('ok', 'Aplicación actualizada.');
+        return redirect()->to(route('plantaciones.show', $aplicacion->plantacion_id).'#sanidad')->with('ok', 'Evento fitosanitario actualizado.');
     }
 
     private function opciones(Plantacion $p, Aplicacion $a): array

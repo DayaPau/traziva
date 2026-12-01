@@ -21,7 +21,7 @@ class DashboardController extends Controller
             'totales' => [
                 'Plantaciones activas' => Plantacion::where('estado', 'activa')->where('es_prueba', false)->count(),
                 'Labores registradas' => LaborCultural::whereHas('plantacion', $reales)->count(),
-                'Aplicaciones' => Aplicacion::whereHas('plantacion', $reales)->count(),
+                'Eventos fitosanitarios' => Aplicacion::whereHas('plantacion', $reales)->count(),
                 'Cosechas' => Cosecha::whereHas('plantacion', $reales)->count(),
             ],
             'plantacionesPrueba' => Plantacion::where('es_prueba', true)->count(),

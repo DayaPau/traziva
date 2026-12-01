@@ -71,7 +71,7 @@ class SanidadYObservacionesTest extends TestCase
         $html->assertSee('Yaramila')->assertSee('200 g en 100 L de mezcla')->assertSee('5 ml por planta');
         // Historial: cada producto con su dosis.
         $this->assertSame(2, Auditoria::where('entidad', 'aplicacion_detalles')->where('accion', 'crear')->count());
-        $html->assertSee('Producto de aplicación')->assertSee('dosis_cantidad');
+        $html->assertSee('Producto del evento')->assertSee('dosis_cantidad');
     }
 
     public function test_validaciones_de_la_aplicacion(): void
@@ -155,9 +155,27 @@ class SanidadYObservacionesTest extends TestCase
         $doc = $this->usuario('estudiante');
 
         $this->actingAs($doc)->get('/sanidad')->assertOk()->assertSee('Yaramila')->assertSee('200 g en 100 L de mezcla')->assertDontSee('/editar');
-        $this->actingAs($doc)->get('/sanidad?ver=eventos')->assertOk()->assertSee('Pulgón');
+        $this->actingAs($doc)->get('/sanidad?ver=monitoreo')->assertOk()->assertSee('Pulgón');
         $this->actingAs($doc)->get('/sanidad?objetivo=control_fitosanitario')->assertDontSee('Yaramila');
         $this->actingAs($doc)->get('/dashboard')->assertSee(route('sanidad.index'));
+    }
+
+    public function test_eventos_fitosanitarios_se_ven_como_en_el_excel_de_amanecer(): void
+    {
+        // D-18: lo que Amanecer llama «eventos fitosanitarios» = aplicación, plaga, dosis y fecha.
+        $this->actingAs($this->resp)->post("/plantaciones/{$this->p->id}/aplicaciones", $this->aplicacion());
+        $this->actingAs($this->resp)->post("/plantaciones/{$this->p->id}/aplicaciones", $this->aplicacion([
+            'objetivo' => 'control_fitosanitario', 'plaga_enfermedad_id' => PlagaEnfermedad::first()->id, 'fecha_aplicacion' => '2025-11-08',
+            'detalles' => [['insumo_id' => Insumo::where('nombre', 'Yaramila')->value('id'), 'dosis_cantidad' => 100, 'dosis_unidad' => 'g', 'base_tipo' => 'por_volumen_mezcla', 'base_valor' => 200]],
+        ]));
+
+        $res = $this->actingAs($this->usuario('docente'))->get('/sanidad')->assertOk();
+        $res->assertSeeInOrder(['Eventos fitosanitarios', 'Monitoreo de plagas'])
+            ->assertSeeInOrder(['Fecha', 'Plantación', 'Aplicación', 'Plaga', 'Dosis'])
+            ->assertSee('Fertilización')->assertSee('Pulgón')->assertSee('100 g en 200 L de mezcla');
+
+        $this->actingAs($this->usuario('docente'))->get("/plantaciones/{$this->p->id}")
+            ->assertSee('Eventos fitosanitarios')->assertSee('Monitoreo de plagas (opcional)');
     }
 
     public function test_docente_y_estudiante_no_registran_sanidad_ni_observaciones(): void
@@ -173,7 +191,7 @@ class SanidadYObservacionesTest extends TestCase
             $this->actingAs($u)->get("/eventos/{$e->id}/editar")->assertForbidden();
             $this->actingAs($u)->post("/plantaciones/{$this->p->id}/observaciones", [])->assertForbidden();
             $this->actingAs($u)->put("/observaciones/{$o->id}", ['etiqueta' => 'otra', 'fecha_observacion' => '2025-10-06', 'texto' => 'X'])->assertForbidden();
-            $this->actingAs($u)->get("/plantaciones/{$this->p->id}")->assertDontSee('Registrar aplicación')->assertDontSee('Registrar observación');
+            $this->actingAs($u)->get("/plantaciones/{$this->p->id}")->assertDontSee('Registrar evento fitosanitario')->assertDontSee('Registrar observación');
         }
         $this->assertSame(0, Aplicacion::count());
     }

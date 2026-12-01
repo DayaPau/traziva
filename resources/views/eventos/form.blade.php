@@ -1,13 +1,13 @@
 @extends('layouts.app')
 @php $editando = $evento->exists; @endphp
-@section('titulo', $editando ? 'Editar evento' : 'Registrar evento fitosanitario')
+@section('titulo', $editando ? 'Editar monitoreo de plaga' : 'Registrar monitoreo de plaga')
 @section('contenido')
-<x-page-header :titulo="$editando ? 'Editar evento fitosanitario' : 'Registrar evento fitosanitario'"
+<x-page-header :titulo="$editando ? 'Editar monitoreo de plaga' : 'Registrar monitoreo de plaga'"
                :subtitulo="$p->codigo.' · '.$p->cultivo->nombre.($p->nave ? ' · Nave '.$p->nave->numero : '')">
     <a href="{{ route('plantaciones.show', $p) }}#sanidad" class="btn-secondary">Volver</a>
 </x-page-header>
 
-<x-card class="max-w-2xl" subtitulo="Registra la aparición de una plaga o enfermedad. Después puedes ligarle la aplicación con la que se controló.">
+<x-card class="max-w-2xl" subtitulo="Opcional: registra cuándo apareció una plaga o enfermedad y su nivel de daño. Después puedes ligarlo al evento fitosanitario (aplicación) con que se controló.">
     @if($plagas->isEmpty())
         <x-alert tipo="aviso">No hay plagas ni enfermedades activas. Créalas en <a class="underline" href="{{ route('catalogos.index', 'plagas') }}">Catálogos → Plagas y enfermedades</a>.</x-alert>
     @else
@@ -36,7 +36,7 @@
             @error('descripcion')<p class="text-xs text-red-600 mt-1">{{ $message }}</p>@enderror
         </div>
         <div class="flex gap-3">
-            <button class="btn-primary">{{ $editando ? 'Guardar cambios' : 'Registrar evento' }}</button>
+            <button class="btn-primary">{{ $editando ? 'Guardar cambios' : 'Registrar monitoreo' }}</button>
             <a href="{{ route('plantaciones.show', $p) }}#sanidad" class="btn-secondary">Cancelar</a>
         </div>
     </form>

@@ -17,8 +17,8 @@ use Illuminate\Support\Collection;
 class HistorialPlantacion
 {
     public const ENTIDADES = [
-        'plantaciones' => 'Plantación', 'labores_culturales' => 'Labor', 'aplicaciones' => 'Aplicación',
-        'aplicacion_detalles' => 'Producto de aplicación', 'eventos_fitosanitarios' => 'Evento', 'cosechas' => 'Cosecha',
+        'plantaciones' => 'Plantación', 'labores_culturales' => 'Labor', 'aplicaciones' => 'Evento fitosanitario',
+        'aplicacion_detalles' => 'Producto del evento', 'eventos_fitosanitarios' => 'Monitoreo de plaga', 'cosechas' => 'Cosecha',
         'observaciones' => 'Observación',
     ];
 

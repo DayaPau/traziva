@@ -30,6 +30,6 @@ class EventoRequest extends RegistroPlantacionRequest
 
     public function messages(): array
     {
-        return $this->mensajesFecha('fecha_evento', 'el evento');
+        return $this->mensajesFecha('fecha_evento', 'el monitoreo');
     }
 }

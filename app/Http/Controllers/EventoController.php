@@ -7,7 +7,7 @@ use App\Models\EventoFitosanitario;
 use App\Models\PlagaEnfermedad;
 use App\Models\Plantacion;
 
-/** Eventos fitosanitarios (aparición de plagas o enfermedades). Registro: coordinador/a y responsable. */
+/** «Monitoreo de plagas» en la interfaz (D-18): aparición de una plaga o enfermedad y su nivel. Registro: coordinador/a y responsable. */
 class EventoController extends Controller
 {
     public function create(Plantacion $plantacion)
@@ -19,7 +19,7 @@ class EventoController extends Controller
     {
         $plantacion->eventos()->create($request->validated() + ['registrado_por' => $request->user()->id]);
 
-        return redirect()->to(route('plantaciones.show', $plantacion).'#sanidad')->with('ok', 'Evento fitosanitario registrado.');
+        return redirect()->to(route('plantaciones.show', $plantacion).'#sanidad')->with('ok', 'Monitoreo de plaga registrado.');
     }
 
     public function edit(EventoFitosanitario $evento)
@@ -31,7 +31,7 @@ class EventoController extends Controller
     {
         $evento->update($request->validated());
 
-        return redirect()->to(route('plantaciones.show', $evento->plantacion_id).'#sanidad')->with('ok', 'Evento actualizado.');
+        return redirect()->to(route('plantaciones.show', $evento->plantacion_id).'#sanidad')->with('ok', 'Monitoreo de plaga actualizado.');
     }
 
     private function opciones(?int $actual = null): array

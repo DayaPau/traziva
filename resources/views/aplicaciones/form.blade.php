@@ -9,9 +9,9 @@
     // Valores como texto: los <select> de Alpine comparan por cadena (evita que no se marque el producto guardado).
     $filas = array_map(fn ($f) => array_map(fn ($v) => $v === null ? '' : (string) (is_float($v) ? rtrim(rtrim(number_format($v, 2, '.', ''), '0'), '.') : $v), (array) $f), array_values($filas));
 @endphp
-@section('titulo', $editando ? 'Editar aplicación' : 'Registrar aplicación')
+@section('titulo', $editando ? 'Editar evento fitosanitario' : 'Registrar evento fitosanitario')
 @section('contenido')
-<x-page-header :titulo="$editando ? 'Editar aplicación' : 'Registrar aplicación'"
+<x-page-header :titulo="$editando ? 'Editar evento fitosanitario' : 'Registrar evento fitosanitario'"
                :subtitulo="$p->codigo.' · '.$p->cultivo->nombre.($p->nave ? ' · Nave '.$p->nave->numero : '')">
     <a href="{{ route('plantaciones.show', $p) }}#sanidad" class="btn-secondary">Volver</a>
 </x-page-header>
@@ -26,7 +26,7 @@
     @csrf
     @if($editando) @method('PUT') @endif
 
-    <x-card titulo="Datos de la aplicación">
+    <x-card titulo="Datos del evento" subtitulo="Aplicación de uno o varios productos: fertilización o control de una plaga o enfermedad.">
         <div class="grid gap-5 md:grid-cols-3">
             <x-input name="fecha_aplicacion" label="Fecha *" type="date" :value="$aplicacion->fecha_aplicacion?->format('Y-m-d')" required
                      max="{{ today()->toDateString() }}" min="{{ $p->fecha_siembra?->toDateString() }}" />
@@ -35,8 +35,8 @@
                 <x-select name="plaga_enfermedad_id" label="Plaga o enfermedad *" :opciones="$plagas" :valor="$aplicacion->plaga_enfermedad_id" vacio="Selecciona…" />
             </div>
             <div class="md:col-span-3">
-                <x-select name="evento_fitosanitario_id" label="Evento fitosanitario relacionado (opcional)" :opciones="$eventos"
-                          :valor="$aplicacion->evento_fitosanitario_id" vacio="{{ $eventos->isEmpty() ? 'Esta plantación no tiene eventos registrados' : 'Ninguno' }}" />
+                <x-select name="evento_fitosanitario_id" label="Monitoreo de plaga relacionado (opcional)" :opciones="$eventos"
+                          :valor="$aplicacion->evento_fitosanitario_id" vacio="{{ $eventos->isEmpty() ? 'Esta plantación no tiene monitoreos registrados' : 'Ninguno' }}" />
             </div>
         </div>
     </x-card>
@@ -95,7 +95,7 @@
     </x-card>
 
     <div class="flex gap-3">
-        <button class="btn-primary">{{ $editando ? 'Guardar cambios' : 'Registrar aplicación' }}</button>
+        <button class="btn-primary">{{ $editando ? 'Guardar cambios' : 'Registrar evento fitosanitario' }}</button>
         <a href="{{ route('plantaciones.show', $p) }}#sanidad" class="btn-secondary">Cancelar</a>
     </div>
 </form>

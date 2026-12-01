@@ -74,8 +74,8 @@
             <x-card titulo="Registros">
                 <ul class="text-sm space-y-1.5">
                     <li class="flex justify-between"><span>Labores culturales</span><span class="font-medium">{{ $labores->count() }}</span></li>
-                    <li class="flex justify-between"><span>Aplicaciones</span><span class="font-medium">{{ $aplicaciones->count() }}</span></li>
-                    <li class="flex justify-between"><span>Eventos fitosanitarios</span><span class="font-medium">{{ $eventos->count() }}</span></li>
+                    <li class="flex justify-between"><span>Eventos fitosanitarios</span><span class="font-medium">{{ $aplicaciones->count() }}</span></li>
+                    <li class="flex justify-between"><span>Monitoreos de plagas</span><span class="font-medium">{{ $eventos->count() }}</span></li>
                     <li class="flex justify-between"><span>Cosechas</span><span class="font-medium">{{ $cosechas->count() }}</span></li>
                 </ul>
             </x-card>
@@ -120,23 +120,22 @@
         @endif
     </div>
 
-    {{-- SANIDAD: aplicaciones (fertilizaciones, drench, controles) y eventos fitosanitarios (acta 26-nov #1) --}}
+    {{-- SANIDAD (D-18): «Eventos fitosanitarios» = aplicación, plaga y dosis, como en el Excel de Amanecer;
+         «Monitoreo de plagas» = aparición de una plaga y su nivel (opcional). --}}
     <div x-show="tab === 'sanidad'" x-cloak role="tabpanel" class="space-y-6">
-        <x-card titulo="Aplicaciones" subtitulo="Fertilizaciones, drench y controles fitosanitarios, con todos sus productos y dosis.">
+        <x-card titulo="Eventos fitosanitarios" subtitulo="Aplicación, plaga y dosis: fertilizaciones, drench y controles de plagas.">
             <x-slot:acciones>
-                @can('registrar', $p)<a href="{{ route('aplicaciones.create', $p) }}" class="btn-primary"><x-icon name="mas" class="w-4 h-4" /> Registrar aplicación</a>@endcan
+                @can('registrar', $p)<a href="{{ route('aplicaciones.create', $p) }}" class="btn-primary"><x-icon name="mas" class="w-4 h-4" /> Registrar evento fitosanitario</a>@endcan
             </x-slot:acciones>
             @if($aplicaciones->isEmpty())
-                <x-empty-state titulo="Sin aplicaciones registradas" icono="escudo" />
+                <x-empty-state titulo="Sin eventos fitosanitarios registrados" icono="escudo" />
             @else
                 <x-table class="!shadow-none">
-                    <x-slot:head><th>Fecha</th><th>Objetivo</th><th>Productos y dosis</th><th>Evento</th>@can('registrar', $p)<th></th>@endcan</x-slot:head>
+                    <x-slot:head><th>Fecha</th><th>Aplicación</th><th>Plaga</th><th>Dosis</th>@can('registrar', $p)<th></th>@endcan</x-slot:head>
                     @foreach($aplicaciones as $a)
                         <tr class="align-top">
                             <td class="whitespace-nowrap">{{ $fecha($a->fecha_aplicacion) }}</td>
-                            <td>{{ \App\Models\Aplicacion::OBJETIVOS[$a->objetivo] ?? $a->objetivo }}@if($a->plaga)<p class="text-xs text-gray-500">{{ $a->plaga->nombre }}</p>@endif</td>
-                            <td>@include('sanidad._aplicacion')</td>
-                            <td class="text-sm text-gray-600">{{ $a->evento?->resumen ?? '—' }}</td>
+                            @include('sanidad._aplicacion')
                             @can('registrar', $p)<td class="text-right"><a href="{{ route('aplicaciones.edit', $a) }}" class="text-agro-moss font-medium hover:underline">Editar</a></td>@endcan
                         </tr>
                     @endforeach
@@ -144,12 +143,12 @@
             @endif
         </x-card>
 
-        <x-card titulo="Eventos fitosanitarios" subtitulo="Aparición de plagas o enfermedades y su nivel de afectación.">
+        <x-card titulo="Monitoreo de plagas (opcional)" subtitulo="Cuándo apareció una plaga o enfermedad y con qué nivel de daño, antes de aplicar un producto.">
             <x-slot:acciones>
-                @can('registrar', $p)<a href="{{ route('eventos.create', $p) }}" class="btn-primary"><x-icon name="mas" class="w-4 h-4" /> Registrar evento</a>@endcan
+                @can('registrar', $p)<a href="{{ route('eventos.create', $p) }}" class="btn-secondary"><x-icon name="mas" class="w-4 h-4" /> Registrar monitoreo</a>@endcan
             </x-slot:acciones>
             @if($eventos->isEmpty())
-                <x-empty-state titulo="Sin eventos fitosanitarios registrados" icono="escudo" />
+                <x-empty-state titulo="Sin monitoreos registrados" icono="escudo" />
             @else
                 <x-table class="!shadow-none">
                     <x-slot:head><th>Fecha</th><th>Plaga / enfermedad</th><th>Nivel</th><th>Descripción</th>@can('registrar', $p)<th></th>@endcan</x-slot:head>
